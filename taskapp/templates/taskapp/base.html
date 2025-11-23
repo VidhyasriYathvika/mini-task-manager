@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Mini Task Manager</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width:900px; margin:20px; }
+    .task { border:1px solid #ddd; padding:10px; margin:8px 0; border-radius:6px; }
+    form input, form textarea, form select { width:100%; padding:8px; margin:6px 0; }
+    .row { display:flex; gap:8px; }
+    .row > * { flex:1; }
+    .small { width:150px; }
+    a.button { display:inline-block; padding:6px 10px; border:1px solid #333; text-decoration:none; margin-right:6px; }
+  </style>
+</head>
+<body>
+  <h1>Mini Task Manager</h1>
+  <p><a href="{% url 'task_list' %}">Tasks</a> | <a href="{% url 'task_create' %}">Create Task</a></p>
+  <hr>
+  {% block content %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,23 @@
+{% extends "taskapp/base.html" %}
+{% block content %}
+  <h2>Tasks</h2>
+  {% if tasks %}
+    {% for t in tasks %}
+      <div class="task">
+        <strong>{{ t.title }}</strong><br>
+        {{ t.description|linebreaksbr }}
+        <div>
+          status: {{ t.get_status_display }} |
+          priority: {{ t.get_priority_display }} |
+          due: {{ t.due_date|default:"—" }}
+        </div>
+        <div style="margin-top:6px;">
+          <a class="button" href="{% url 'task_update' t.pk %}">Edit</a>
+          <a class="button" href="{% url 'task_delete' t.pk %}">Delete</a>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>No tasks yet. <a href="{% url 'task_create' %}">Create one</a>.</p>
+  {% endif %}
+{% endblock %}
